@@ -1,4 +1,4 @@
-# G27 — how to finish Assignment 3 (deadline 30 Nov, 11:59 PM)
+# G27 — how to finish Assignment 3 (deadline extended: Wed 2 Dec, 11:59 PM)
 
 ## 0. Push the code (5 min, one person)
 Copy the files from `G27_A3_code.zip` into your repo folder (keep the folder structure, overwrite
@@ -11,17 +11,23 @@ git push
 ```
 Make sure the repo is shared with the TA (Settings → Collaborators).
 
-## 1. GPU jobs — split between the three of us (start NOW)
-Each person opens `notebooks/run_experiments_G27.ipynb` in their own Colab (T4), sets `JOB`, runs all cells.
-Runs are saved to your own Drive after each run; if Colab disconnects, just run again.
+## 1. GPU jobs — use Kaggle (2× T4, 30 free GPU-h/week each), split between the three of us
+Secret test = 371 conversations / 931 turns per run (~1.8 h per run per GPU). 12 test runs + 12 practice
+runs + training is ~30 GPU-hours, so all three of us must run jobs. `secret_test_questions.jsonl` is in the
+repo root.
 
-| Who | First | Then |
+Kaggle: New Notebook → File → Import Notebook → `notebooks/run_experiments_G27.ipynb` (or `finetune_qlora.ipynb`);
+Accelerator **GPU T4 x2**, Internet **On**; set `JOB`; **Save Version → Save & Run All**. It runs in the
+background (max 12 h). Download the Output zip when it finishes.
+
+| Who | Tonight (Mon) | Tue |
 |---|---|---|
-| Person A | `notebooks/finetune_qlora.ipynb` (set `GROUP="G27"`, `TRAIN_TYPE="A1"`), save adapter to Hugging Face (public or shared with TA) | `M0A1_dev` |
-| Person B | `M0A0_dev` | `A0_test` (after downloading the secret test to Drive) |
-| Person C | `M2A0_dev` | `EXP`, then `M2A1_dev` / `A1_test` once the adapter link exists |
+| Person A | `finetune_qlora.ipynb` (A1) → make the Output a Kaggle dataset + push to Hugging Face | `A1_dev` |
+| Person B | `A0_test` (~5.5 h on 2 GPUs) | `A1_test` (needs the adapter) |
+| Person C | `A0_dev` (~1.5 h) then `EXP` | help with `A1_test` if B's quota runs out |
 
-Secret test: download it from Classroom and put it at `MyDrive/qanoonarena_G27/secret_test.jsonl`.
+If a job dies or hits the 12 h limit, run the same JOB again with the earlier Output added as input
+(or on Colab with the same Drive folder): finished runs are skipped.
 
 ## 2. Collect and build (one person, CPU is fine)
 Everyone shares their `MyDrive/qanoonarena_G27/results` and `traces` (or zips them). Put all files
