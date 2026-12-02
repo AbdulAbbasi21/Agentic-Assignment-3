@@ -3,7 +3,7 @@
     python scripts/build_report.py --group G27 \
         --gpu "Colab T4 16 GB" --train-time "1 h 50 min" --gpu-hours 1.8 \
         --adapter-link https://huggingface.co/<user>/qanoonarena-G27-A1 --adapter-hash <hash> \
-        --members "Abdul Hadi, Abdullah, Marvan Shahid"
+        --members "Abdul Hadi, Muhammad Adeel, Dayan Mustafa"
     cd report && pdflatex section.tex && pdflatex section.tex
 
 Every number comes from the evaluator's files (results/*.csv, *.json) or ERRORS.csv; missing

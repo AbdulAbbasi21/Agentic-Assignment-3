@@ -46,8 +46,8 @@ into one Drive folder, set `JOB = "FINAL"`, run the notebook. It produces:
 4. **Report**:
    ```bash
    python scripts/build_report.py --group G27 --gpu "Colab T4 16 GB" --train-time "<time>" --gpu-hours <h> \
-       --adapter-link <link> --adapter-hash <hash> --members "Abdul Hadi, Abdullah, Marvan Shahid" \
-       --contrib "Abdul Hadi: ..." "Abdullah: ..." "Marvan Shahid: ..."
+       --adapter-link <link> --adapter-hash <hash> --members "Abdul Hadi, Muhammad Adeel, Dayan Mustafa" \
+       --contrib "Abdul Hadi: ..." "Muhammad Adeel: ..." "Dayan Mustafa: ..."
    cd report && pdflatex section.tex && pdflatex section.tex
    ```
    Then replace the remaining red TODOs (effects sentence, analysis, two traces). Use Overleaf if you
