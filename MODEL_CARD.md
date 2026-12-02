@@ -1,14 +1,14 @@
 # MODEL_CARD.md — Group G27, training type A1
 
-Fields marked _fill in_ come from your Colab training run (`notebooks/finetune_qlora.ipynb`).
+Status at the deadline (2 Dec 2026, 23:59): A1 training was still running, so no adapter is evaluated. Training notebook: `notebooks/finetune_qlora.ipynb`.
 
 ## Adapter
 | Item | Value |
 | --- | --- |
-| Download link (Hugging Face or Google Drive) | _fill in_ (must be openable by the TA) |
+| Download link (Hugging Face or Google Drive) | **Not available at the deadline**: the second training run (Kaggle, version 1 of notebook8d39ea964d) was still running. The first run was lost at step 417/464 (see below). |
 | Base model | Qwen/Qwen3-4B-Instruct-2507 (from harness/config.yaml) |
 | Method | QLoRA SFT (4-bit NF4 base, LoRA adapters) |
-| Adapter hash (from the run manifest `adapter_hash`) | _fill in: copy `adapter_hash` from any `results/G27_M0+A1_dev_s13.json`_ |
+| Adapter hash (from the run manifest `adapter_hash`) | none yet (no A1 run finished) |
 
 ## Training data
 | Item | Value |
@@ -24,35 +24,34 @@ Fields marked _fill in_ come from your Colab training run (`notebooks/finetune_q
 | --- | --- |
 | Epochs | 2 |
 | LoRA r / alpha / dropout | 16 / 32 / 0.05 |
-| Learning rate (SFT) | 2e-4, cosine schedule, 3% warm-up |
+| Learning rate (SFT) | 2e-4, cosine schedule, 3% warm-up (given as `warmup_steps=14` = 3% of 464 steps, because this TRL version ignores `warmup_ratio`) |
 | Batch | 1 per device × 8 gradient accumulation |
 | DPO beta and learning rate (A2) | n/a |
 | Max sequence length | 2048 |
-| Precision | fp16, gradient checkpointing, loss on completion only |
+| Precision | fp16, gradient checkpointing, loss on completion only; trainable LoRA tensors cast to float32 (needed by the fp16 grad scaler with current transformers/PEFT; no setting changed) |
 | Seed | 13 |
 
 ## Cost
 | Item | Value |
 | --- | --- |
-| GPU (e.g. Colab T4 16 GB) | _fill in_ |
-| Training time (wall clock) | _fill in (printed by the notebook)_ |
-| GPU-hours | _fill in_ |
+| GPU (e.g. Colab T4 16 GB) | Run 1: Colab Tesla T4 16 GB (lost). Run 2: Kaggle Tesla T4 16 GB (one GPU), still running at the deadline |
+| Training time (wall clock) | Run 1: 3 h 25 min for 417 of 464 steps (about 30 s/step), then the runtime disconnected. Run 2: over 6 h 50 min at the deadline, not finished |
+| GPU-hours | about 10.3 T4-hours spent so far (3.4 + 6.9), no finished adapter |
 
 ## Training curves
-![SFT training loss](sft_loss.png)
+Run 1 (Colab, lost at step 417) logged this training loss:
 
-_Save `sft_loss.png` from the notebook next to this file._
+| Step | 10 | 20 | 50 | 100 | 150 | 200 | 250 | 300 | 350 | 410 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Loss | 1.187 | 0.461 | 0.231 | 0.237 | 0.212 | 0.178 | 0.178 | 0.171 | 0.113 | 0.135 |
+
+The loss curve of the finished run will be added when run 2 completes.
 
 ## Results on the practice set (mean of 3 seeds)
 | Version | Score | Accuracy | Citation F1 |
 | --- | --- | --- | --- |
-| M0+A0 | _from `python -m harness.summarize --group G27 --split dev`_ | | |
-| M0+A1 | | | |
+| M0+A0 | not run before the deadline | | |
+| M0+A1 | not run (no adapter) | | |
 
 ## Known failure cases
-_At least 3 wrong turns of the trained model (M0+A1 or M2+A1), with the error code. Take them from
-`ERRORS.csv`, e.g. `M0+A1, 13, DEV-T4-00xx, 4, E2, ..., cited the right section but gave the wrong amendment year`._
-
-1. _fill in_
-2. _fill in_
-3. _fill in_
+Not available: no A1 run finished before the deadline.
